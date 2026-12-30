@@ -83,14 +83,14 @@ static NSNumber *ReadUInt32Property(io_registry_entry_t entry, CFStringRef key) 
     CFTypeRef ref = IORegistryEntryCreateCFProperty(entry, key, kCFAllocatorDefault, 0);
     if (!ref) return nil;
     NSNumber *num = nil;
-    if (CFGetTypeID(ref) == NSDataGetTypeID()) {
+    if (CFGetTypeID(ref) == CFDataGetTypeID()) {
         NSData *data = (__bridge NSData *)ref;
         if (data.length >= 2 && data.length <= 8) {
             uint32_t v = 0;
             [data getBytes:&v length:MIN((NSUInteger)4, data.length)];
             num = @(v);
         }
-    } else if (CFGetTypeID(ref) == NSNumberGetTypeID()) {
+    } else if (CFGetTypeID(ref) == CFNumberGetTypeID()) {
         num = @([(__bridge NSNumber *)ref unsignedIntValue]);
     }
     CFRelease(ref);
@@ -99,7 +99,7 @@ static NSNumber *ReadUInt32Property(io_registry_entry_t entry, CFStringRef key) 
 
 static NSString *EntryClassName(io_registry_entry_t entry) {
     io_name_t cls = {0};
-    if (IOObjectCopyClass(entry, cls) == KERN_SUCCESS) return [NSString stringWithUTF8String:cls];
+    if (IOObjectGetClass(entry, cls) == KERN_SUCCESS) return [NSString stringWithUTF8String:cls];
     return @"unknown";
 }
 
@@ -223,7 +223,8 @@ int main(int argc, const char *argv[]) {
         NSString *outDir = @"./metal_probe_out";
         int tolerance = 0;
 
-        for (int i = 1; i < argc; i++) {
+        __block int i = 1;
+        for (; i < argc; i++) {
             NSString *arg = [NSString stringWithUTF8String:argv[i]];
             NSString *(^next)(void) = ^NSString *{
                 return (i + 1 < argc) ? [NSString stringWithUTF8String:argv[++i]] : nil;
@@ -325,7 +326,7 @@ int main(int argc, const char *argv[]) {
                (unsigned long)all.count, (unsigned long long)expectedVendor,
                (unsigned long long)expectedDevice, (unsigned long)candidates.count);
         for (NSDictionary *r in deviceReports) {
-            printf("  %s regID=%s pci=%@:%@ match=%s\n",
+            printf("  %s regID=%s pci=%s:%s match=%s\n",
                    [r[@"name"] UTF8String], [r[@"registryIDHex"] UTF8String],
                    [[r[@"pciVendorId"] description] UTF8String],
                    [[r[@"pciDeviceId"] description] UTF8String],
