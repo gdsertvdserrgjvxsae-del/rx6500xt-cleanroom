@@ -1,5 +1,7 @@
 # RX 6500 XT 黑苹果驱动研发工程（净室路线）
 
+
+> **CI 状态更新（2026-12-30）**：`metal_probe` 与 `CleanRoomDiag.kext` 已在 GitHub `macos-15-intel`（macOS 15.8.3 / Xcode 16.4）编译通过（commit `6b47fa96e4`），`metal_probe` 在无目标卡机器上自测退出码 2（正确拒绝非目标显卡）。详见 `docs/06-ci-build-verification.md`。真机测试级别仍为“未达 A”。
 对应任务书：《RX6500XT_黑苹果驱动研发总任务书》
 
 ## 当前状态一句话
