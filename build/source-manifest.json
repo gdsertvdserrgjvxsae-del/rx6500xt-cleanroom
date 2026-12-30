@@ -1,0 +1,107 @@
+{
+  "kernelVersionDescribedByCodebrowser": "v6.19-rc8-185-g2687c848e578",
+  "commit": "2687c848e57820651b9f69d30c4710f4219f7dbf",
+  "commitDate": "2026-02-06T22:51:03Z",
+  "upstreamTarballNote": "Exact commit tree; fetch each file via rawUrl (or download repo tarball at commit). Line numbers cited in docs match these files.",
+  "files": [
+    {
+      "path": "drivers/gpu/drm/amd/amdgpu/nv.c",
+      "rawUrl": "https://raw.githubusercontent.com/torvalds/linux/2687c848e57820651b9f69d30c4710f4219f7dbf/drivers/gpu/drm/amd/amdgpu/nv.c",
+      "sha256": "FDFF09B468CF5C99A2A24F87A966AB274CB874D7EA14CA710732080A5870B0C6",
+      "sizeBytes": 35163,
+      "lineCount": 1108
+    },
+    {
+      "path": "drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c",
+      "rawUrl": "https://raw.githubusercontent.com/torvalds/linux/2687c848e57820651b9f69d30c4710f4219f7dbf/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c",
+      "sha256": "9CA9E5FCD4E1C0CDDFDAD92D07F14A86A519A0CFC1878AC3CAB4FB7158C57E86",
+      "sizeBytes": 103945,
+      "lineCount": 3215
+    },
+    {
+      "path": "drivers/gpu/drm/amd/amdgpu/gfx_v10_0.c",
+      "rawUrl": "https://raw.githubusercontent.com/torvalds/linux/2687c848e57820651b9f69d30c4710f4219f7dbf/drivers/gpu/drm/amd/amdgpu/gfx_v10_0.c",
+      "sha256": "6815899920A8C1BD4F9600BBC364268BC5A95F4FC1981522248DD7336F159BBE",
+      "sizeBytes": 462184,
+      "lineCount": 10249
+    },
+    {
+      "path": "drivers/gpu/drm/amd/amdgpu/sdma_v5_2.c",
+      "rawUrl": "https://raw.githubusercontent.com/torvalds/linux/2687c848e57820651b9f69d30c4710f4219f7dbf/drivers/gpu/drm/amd/amdgpu/sdma_v5_2.c",
+      "sha256": "6C0CC1248BFA853EAE53A14438CA81E2B7BF7BCDFE7BAC10CF5D364A19C8E085",
+      "sizeBytes": 64655,
+      "lineCount": 2114
+    },
+    {
+      "path": "drivers/gpu/drm/amd/amdgpu/vcn_v3_0.c",
+      "rawUrl": "https://raw.githubusercontent.com/torvalds/linux/2687c848e57820651b9f69d30c4710f4219f7dbf/drivers/gpu/drm/amd/amdgpu/vcn_v3_0.c",
+      "sha256": "1BEF0347F939F245C78C616436E0C424E17898242D43DA7EA3DCD72505AA206F",
+      "sizeBytes": 77831,
+      "lineCount": 2368
+    },
+    {
+      "path": "drivers/gpu/drm/amd/pm/swsmu/smu11/smu_v11_0.c",
+      "rawUrl": "https://raw.githubusercontent.com/torvalds/linux/2687c848e57820651b9f69d30c4710f4219f7dbf/drivers/gpu/drm/amd/pm/swsmu/smu11/smu_v11_0.c",
+      "sha256": "7B0863AB5EEA9A6FBDBD630A5C4EE93FB36D4DD4036FAD0F3B7213C155047CE6",
+      "sizeBytes": 60197,
+      "lineCount": 2187
+    },
+    {
+      "path": "drivers/gpu/drm/amd/pm/swsmu/inc/smu_v11_0.h",
+      "rawUrl": "https://raw.githubusercontent.com/torvalds/linux/2687c848e57820651b9f69d30c4710f4219f7dbf/drivers/gpu/drm/amd/pm/swsmu/inc/smu_v11_0.h",
+      "sha256": "386CBBDA3978BE7441559EC32549EC109F543F3EFD0C279DC74A7045DAA865C6",
+      "sizeBytes": 9604,
+      "lineCount": 307
+    },
+    {
+      "path": "drivers/gpu/drm/amd/amdgpu/gmc_v10_0.c",
+      "rawUrl": "https://raw.githubusercontent.com/torvalds/linux/2687c848e57820651b9f69d30c4710f4219f7dbf/drivers/gpu/drm/amd/amdgpu/gmc_v10_0.c",
+      "sha256": "2E4EB8564F4EB6202C6892C6B4D6A992199FB5E093D6C41160B473265F8CE478",
+      "sizeBytes": 30936,
+      "lineCount": 1156
+    },
+    {
+      "path": "drivers/gpu/drm/amd/amdgpu/psp_v13_0.c",
+      "rawUrl": "https://raw.githubusercontent.com/torvalds/linux/2687c848e57820651b9f69d30c4710f4219f7dbf/drivers/gpu/drm/amd/amdgpu/psp_v13_0.c",
+      "sha256": "B69CDAAE92EB2AA91723F1313D3E6E5F87E44A92D1C9B80B292BDCA5FFA5104C",
+      "sizeBytes": 29211,
+      "lineCount": 977
+    },
+    {
+      "path": "drivers/gpu/drm/amd/display/dc/resource/dcn303/dcn303_resource.c",
+      "rawUrl": "https://raw.githubusercontent.com/torvalds/linux/2687c848e57820651b9f69d30c4710f4219f7dbf/drivers/gpu/drm/amd/display/dc/resource/dcn303/dcn303_resource.c",
+      "sha256": "DA608C549588FD8B8F6C18F10A5D62289BDC2540E418176F03CE25926C4A3373",
+      "sizeBytes": 38556,
+      "lineCount": 1458
+    },
+    {
+      "path": "drivers/gpu/drm/amd/display/dc/resource/dcn302/dcn302_resource.c",
+      "rawUrl": "https://raw.githubusercontent.com/torvalds/linux/2687c848e57820651b9f69d30c4710f4219f7dbf/drivers/gpu/drm/amd/display/dc/resource/dcn302/dcn302_resource.c",
+      "sha256": "D0330F40B01E03D0CBE5CB7431C249F1067A211A923012A6187361E3ED509B1A",
+      "sizeBytes": 40140,
+      "lineCount": 1526
+    },
+    {
+      "path": "drivers/gpu/drm/amd/display/dc/resource/dcn30/dcn30_resource.c",
+      "rawUrl": "https://raw.githubusercontent.com/torvalds/linux/2687c848e57820651b9f69d30c4710f4219f7dbf/drivers/gpu/drm/amd/display/dc/resource/dcn30/dcn30_resource.c",
+      "sha256": "46914BEB4B30E41960EF8446026C65782BA2141124644089CAAAC168ACDEA381",
+      "sizeBytes": 70768,
+      "lineCount": 2636
+    },
+    {
+      "path": "drivers/gpu/drm/amd/amdgpu/amdgpu_vcn.c",
+      "rawUrl": "https://raw.githubusercontent.com/torvalds/linux/2687c848e57820651b9f69d30c4710f4219f7dbf/drivers/gpu/drm/amd/amdgpu/amdgpu_vcn.c",
+      "sha256": "CA6E857D849244A40D1E9718D044392011EC07FCFC142C67E38C9B93D49085CC",
+      "sizeBytes": 45242,
+      "lineCount": 1637
+    },
+    {
+      "path": "drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.c",
+      "rawUrl": "https://raw.githubusercontent.com/torvalds/linux/2687c848e57820651b9f69d30c4710f4219f7dbf/drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.c",
+      "sha256": "C28085638023BC9BF40EB21DDD94B06E62E935F87D948810E80CC8C4B2858B46",
+      "sizeBytes": 53559,
+      "lineCount": 1516
+    }
+  ],
+  "commitSubject": "x86/vmware: Fix hypercall clobbers"
+}

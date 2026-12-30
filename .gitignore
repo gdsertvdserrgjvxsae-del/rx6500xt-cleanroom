@@ -1,0 +1,17 @@
+# Privacy & local evidence never pushed to GitHub
+evidence/
+release/
+os-install-kit/downloads/
+os-install-kit/staging/
+
+
+# Build products generated on macOS runners or locally
+build/artifacts/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# macOS metadata
+.DS_Store
+

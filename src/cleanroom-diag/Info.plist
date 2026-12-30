@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDevelopmentRegion</key>
+    <string>en</string>
+    <key>CFBundleExecutable</key>
+    <string>CleanRoomDiag</string>
+    <key>CFBundleIdentifier</key>
+    <string>local.cleanroom.diag.RX6500XT</string>
+    <key>CFBundleInfoDictionaryVersion</key>
+    <string>6.0</string>
+    <key>CFBundleName</key>
+    <string>CleanRoomDiag</string>
+    <key>CFBundlePackageType</key>
+    <string>KEXT</string>
+    <key>CFBundleShortVersionString</key>
+    <string>0.1.0</string>
+    <key>CFBundleVersion</key>
+    <string>1</string>
+    <key>OSBundleLibraries</key>
+    <dict>
+        <key>com.apple.kpi.iokit</key>
+        <string>19.0</string>
+        <key>com.apple.kpi.libkern</key>
+        <string>19.0</string>
+    </dict>
+    <key>IOKitPersonalities</key>
+    <dict>
+        <key>CleanRoomDiagNavi24</key>
+        <dict>
+            <key>CFBundleIdentifier</key>
+            <string>local.cleanroom.diag.RX6500XT</string>
+            <key>IOClass</key>
+            <string>CleanRoomDiag</string>
+            <key>IOProviderClass</key>
+            <string>IOPCIDevice</string>
+            <key>IOProbeScore</key>
+            <integer>0</integer>
+            <!-- Target identity gates: real XFX RX 6500 XT = vendor 0x1002, device 0x743F, subsys 1eae:6401, rev 0xc1 -->
+            <key>TargetPciVendor</key>
+            <integer>4098</integer>
+            <key>TargetPciDevice</key>
+            <integer>29759</integer>
+            <key>TargetSubsysVendor</key>
+            <integer>7854</integer>
+            <key>TargetSubsysDevice</key>
+            <integer>25601</integer>
+            <!-- Hard gate: MUST be set to exact kern.osversion build (e.g. 24G231 or 23H527) before building -->
+            <key>TargetMacOSBuild</key>
+            <string>SET_TARGET_MACOS_BUILD</string>
+        </dict>
+    </dict>
+</dict>
+</plist>

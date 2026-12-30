@@ -1,0 +1,42 @@
+[
+  {
+    "repo": "acidanthera/OpenCorePkg",
+    "tag": "1.0.8",
+    "file": "OpenCore-1.0.8-RELEASE.zip",
+    "expectedSha256": "2011E8B7216ECB2645D97EA710DF965947EDD406846E92050B9BC4190BE6D27B",
+    "verified": true,
+    "sizeBytes": 10544084
+  },
+  {
+    "repo": "acidanthera/Lilu",
+    "tag": "1.7.2",
+    "file": "Lilu-1.7.2-RELEASE.zip",
+    "expectedSha256": "53967D7DCFAAB01023A33DF2E969A89522F13D6654A6A56AC4711B62DABF3AB8",
+    "verified": true,
+    "sizeBytes": 781360
+  },
+  {
+    "repo": "acidanthera/WhateverGreen",
+    "tag": "1.7.1",
+    "file": "WhateverGreen-1.7.1-RELEASE.zip",
+    "expectedSha256": "1BFDD2D40290ECCE237606DB121CBC01D7041179F03394BD59660A2ED52E5C95",
+    "verified": true,
+    "sizeBytes": 567275
+  },
+  {
+    "repo": "acidanthera/VirtualSMC",
+    "tag": "1.3.8",
+    "file": "VirtualSMC-1.3.8-RELEASE.zip",
+    "expectedSha256": "2E29A8AAF91B4EB0BCDF5913ED17E70F5CF76531122ACD4132EFF7813A54DE8B",
+    "verified": true,
+    "sizeBytes": 1400933
+  },
+  {
+    "repo": "Mieze/RTL8111_driver_for_OS_X",
+    "tag": "v.3.0.2",
+    "file": "RealtekRTL8111-V3.0.2.zip",
+    "expectedSha256": "56058F31FB471768E83FABFFAB50C4B22CA635B5177E5805A26EFEE753B9E19B",
+    "verified": true,
+    "sizeBytes": 179405
+  }
+]

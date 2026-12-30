@@ -1,0 +1,64 @@
+# GitHub Actions CI build on Intel macOS (macos-15-intel).
+# Scope of verification on CI:
+#   - Compiles metal_probe (x86_64) and CleanRoomDiag.kext (x86_64) from clean-room sources.
+#   - Runs metal_probe --list-only and verifies exit code 2 (target PCI 1002:743F absent on CI VM),
+#     which proves binary runs and does NOT fall back to another GPU. NOT an AT01 pass.
+# Public-repo standard hosted runners are free per GitHub docs. Private repos consume Actions minutes.
+
+name: macos-intel-build
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_macos_build:
+        description: 'Target macOS kern.osversion for CleanRoomDiag build gate (CI compile check uses default)'
+        required: true
+        default: '24H350'
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build-x86_64:
+    runs-on: macos-15-intel
+    env:
+      TARGET_MACOS_BUILD: ${{ inputs.target_macos_build || '24H350' }}
+    steps:
+      - name: Checkout project source
+        uses: actions/checkout@v4
+
+      - name: Checkout pinned MacKernelSDK
+        uses: actions/checkout@v4
+        with:
+          repository: acidanthera/MacKernelSDK
+          ref: 3f750085caa17ec3a7880f11c11bf4f48cd6a164
+          path: MacKernelSDK
+
+      - name: Show toolchain
+        run: |
+          sw_vers
+          xcodebuild -version
+          clang --version
+
+      - name: Build metal_probe and CleanRoomDiag.kext
+        run: |
+          chmod +x build/build-macos.sh
+          export MACKERNELSDK_DIR="$GITHUB_WORKSPACE/MacKernelSDK"
+          ./build/build-macos.sh --with-kext --self-test --expect-absent-target
+
+      - name: Verify SHA256 manifest (artifacts + sources)
+        run: python3 build/verify-manifest.py build/artifacts/manifest.json
+
+      - name: Package kext bundle preserving macOS permissions
+        run: ditto -c -k --keepParent build/artifacts/CleanRoomDiag.kext build/artifacts/CleanRoomDiag.kext.zip
+
+      - name: Upload verified build outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: rx6500xt-intel-x86_64
+          path: |
+            build/artifacts/metal_probe
+            build/artifacts/collect-baseline.sh
+            build/artifacts/manifest.json
+            build/artifacts/selftest.log
+            build/artifacts/CleanRoomDiag.kext.zip
+          retention-days: 30
