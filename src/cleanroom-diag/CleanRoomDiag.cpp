@@ -37,7 +37,7 @@ uint32_t GetNumberProp(IOService *self, const char *key, uint32_t fallback) {
 } // namespace
 
 bool CleanRoomDiag::init(OSDictionary *dictionary) {
-    if (!super::init(dictionary)) return false;
+    if (!IOService::init(dictionary)) return false;
     IOLog("CleanRoomDiag: init (passive observer; no MMIO/SMU access)\n");
     return true;
 }
@@ -111,7 +111,7 @@ IOService *CleanRoomDiag::probe(IOService *provider, SInt32 *score) {
 
     IOLog("CleanRoomDiag: probe matched candidate PCI %04x:%04x subsys %04x:%04x rev %02x (passive)\n",
           vendor, device, subVendor, subDevice, revision);
-    return super::probe(provider, score);
+    return IOService::probe(provider, score);
 }
 
 bool CleanRoomDiag::start(IOService *provider) {
@@ -126,7 +126,7 @@ bool CleanRoomDiag::start(IOService *provider) {
     if (GetNumberProp(this, "TargetPciDevice", wildcard) != wildcard &&
         device != GetNumberProp(this, "TargetPciDevice", wildcard)) return false;
 
-    if (!super::start(provider)) return false;
+    if (!IOService::start(provider)) return false;
 
     OSNumber *v = OSNumber::withNumber(vendor, 32);
     OSNumber *d = OSNumber::withNumber(device, 32);
@@ -148,5 +148,5 @@ bool CleanRoomDiag::start(IOService *provider) {
 
 void CleanRoomDiag::stop(IOService *provider) {
     IOLog("CleanRoomDiag: stop (passive node detached)\n");
-    super::stop(provider);
+    IOService::stop(provider);
 }
