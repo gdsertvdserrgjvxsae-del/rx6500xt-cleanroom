@@ -2,11 +2,11 @@
 // Passive observation node. Public IOKit KPIs only (libkern/OSData/OSNumber/OSString, IOLog, sysctl).
 
 #include <IOKit/IOLib.h>
-#include <libkern/OSData.h>
-#include <libkern/OSNumber.h>
-#include <libkern/OSString.h>
+#include <libkern/c++/OSData.h>
+#include <libkern/c++/OSNumber.h>
+#include <libkern/c++/OSString.h>
 #include <string.h>
-#include <sys/sysctl.h>
+#include <libkern/sysctl.h>
 #include "CleanRoomDiag.hpp"
 
 OSDefineMetaClassAndStructors(CleanRoomDiag, IOService)
