@@ -3,7 +3,7 @@
 #include <IOKit/IOTimerEventSource.h>
 #include <libkern/libkern.h>
 #include <mach/kmod.h>
-#include <stdio.h>
+extern "C" int printf(const char *format, ...);
 
 // Required kmod_info record: without _kmod_info symbol OpenCore Link.c refuses to
 // link the kext (EFI_LOAD_ERROR) and XNU OSKext refuses to load it.
