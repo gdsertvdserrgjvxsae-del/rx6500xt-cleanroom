@@ -1,0 +1,43 @@
+name: btprobe-kext-build
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-btprobe:
+    runs-on: macos-15-intel
+    steps:
+      - name: Checkout project source
+        uses: actions/checkout@v4
+      - name: Checkout pinned MacKernelSDK
+        uses: actions/checkout@v4
+        with:
+          repository: acidanthera/MacKernelSDK
+          ref: 3f750085caa17ec3a7880f11c11bf4f48cd6a164
+          path: MacKernelSDK
+      - name: Build BTProbe.kext
+        run: |
+          set -euo pipefail
+          OUT="$GITHUB_WORKSPACE/build/artifacts"
+          KB="$OUT/BTProbe.kext/Contents"
+          mkdir -p "$KB/MacOS"
+          cp src/btprobe/Info.plist "$KB/Info.plist"
+          plutil -lint "$KB/Info.plist"
+          clang++ -arch x86_64 -target x86_64-apple-macos11.0 -mmacosx-version-min=11.0 \
+            -mkernel -std=gnu++11 -fno-exceptions -fno-rtti -fno-builtin -fno-common -fno-stack-protector \
+            -nostdlib -static -Wall -Wextra \
+            -I"$GITHUB_WORKSPACE/MacKernelSDK/Headers" \
+            -c src/btprobe/BTProbe.cpp -o "$OUT/BTProbe.o"
+          clang++ -arch x86_64 -target x86_64-apple-macos11.0 -nostdlib -static \
+            -Wl,-kext "$OUT/BTProbe.o" "$GITHUB_WORKSPACE/MacKernelSDK/Library/x86_64/libkmod.a" \
+            -o "$KB/MacOS/BTProbe"
+          codesign -s - --force --deep "$OUT/BTProbe.kext"
+          lipo -archs "$KB/MacOS/BTProbe"
+          shasum -a 256 "$KB/MacOS/BTProbe"
+          ditto -c -k --keepParent "$OUT/BTProbe.kext" "$OUT/BTProbe.kext.zip"
+      - name: Upload BTProbe artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: btprobe-kext
+          path: build/artifacts/BTProbe.kext.zip
+          retention-days: 7
