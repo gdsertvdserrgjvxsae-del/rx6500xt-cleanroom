@@ -1,4 +1,4 @@
-// BTProbe.hpp - Passive boot-stage observer kext v3 (clean-room, public IOKit KPI only).
+// BTProbe.hpp - Passive boot-stage observer kext v4 (clean-room, public IOKit KPI only).
 #pragma once
 
 #include <IOKit/IOService.h>
@@ -10,15 +10,15 @@ class BTProbe : public IOService {
     OSDeclareDefaultStructors(BTProbe)
 
 private:
-    IOWorkLoop *wl;
-    IOTimerEventSource *timer;
+    IOWorkLoop *wlBeat;
+    IOTimerEventSource *timerBeat;
+    IOWorkLoop *wlWalk;
+    IOTimerEventSource *timerWalk;
     uint32_t tickCount;
-    uint32_t notifMask;
 
-    static void timerCallback(OSObject *owner, IOTimerEventSource *sender);
-    static bool pubCallback(void *target, void *refCon, IOService *newService, IONotifier *notifier);
-    static bool matCallback(void *target, void *refCon, IOService *newService, IONotifier *notifier);
-    void sample();
+    static void beatTimerCallback(OSObject *owner, IOTimerEventSource *sender);
+    static void walkTimerCallback(OSObject *owner, IOTimerEventSource *sender);
+    void beatSample();
 
 public:
     bool init(OSDictionary *dictionary = nullptr) override;
