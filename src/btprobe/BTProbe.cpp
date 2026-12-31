@@ -1,7 +1,7 @@
 #include "BTProbe.hpp"
 #include <IOKit/IOWorkLoop.h>
 #include <IOKit/IOTimerEventSource.h>
-#include <IOKit/IORegistryIterator.h>
+#include <IOKit/IORegistryEntry.h>
 #include <libkern/libkern.h>
 #include <mach/kmod.h>
 
