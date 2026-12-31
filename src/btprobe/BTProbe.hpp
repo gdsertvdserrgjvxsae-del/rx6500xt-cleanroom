@@ -1,4 +1,4 @@
-// BTProbe.hpp - Passive boot-stage observer kext v4 (clean-room, public IOKit KPI only).
+// BTProbe.hpp - Passive boot-stage observer kext v5 (clean-room, public IOKit KPI only).
 #pragma once
 
 #include <IOKit/IOService.h>
