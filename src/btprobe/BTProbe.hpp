@@ -1,4 +1,4 @@
-// BTProbe.hpp - Passive boot-stage observer kext v2 (clean-room, public IOKit KPI only).
+// BTProbe.hpp - Passive boot-stage observer kext v3 (clean-room, public IOKit KPI only).
 #pragma once
 
 #include <IOKit/IOService.h>
@@ -16,7 +16,8 @@ private:
     uint32_t notifMask;
 
     static void timerCallback(OSObject *owner, IOTimerEventSource *sender);
-    static bool notifyCallback(void *target, void *refCon, IOService *newService, IONotifier *notifier);
+    static bool pubCallback(void *target, void *refCon, IOService *newService, IONotifier *notifier);
+    static bool matCallback(void *target, void *refCon, IOService *newService, IONotifier *notifier);
     void sample();
 
 public:
