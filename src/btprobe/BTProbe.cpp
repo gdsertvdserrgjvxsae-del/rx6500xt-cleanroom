@@ -94,8 +94,8 @@ static bool sameName16(const char *a, const char *b) {
 
 static uint32_t hasMeta(const char *name) {
     auto sym = OSSymbol::withCString(name);
-    if (sym.get() == nullptr) return 0;
-    const OSMetaClass *mc = OSMetaClass::getMetaClassWithName(sym.get());
+    if (sym == nullptr) return 0;
+    const OSMetaClass *mc = OSMetaClass::getMetaClassWithName(sym);
     return mc ? 1u : 0u;
 }
 
@@ -268,7 +268,7 @@ void BTProbe::walkTimerCallback(OSObject *owner, IOTimerEventSource *sender) {
     __sync_synchronize();
     sNext.walkDone = savedDone + 1;
     sNext.walkStart = gSnap.walkStart;
-    gSnap = sNext;
+    for (uint32_t i = 0; i < sizeof(SnapData); i++) ((volatile char *)&gSnap)[i] = ((const char *)&sNext)[i];
     __sync_synchronize();
     gSeq = gSeq + 1;
     __sync_synchronize();
