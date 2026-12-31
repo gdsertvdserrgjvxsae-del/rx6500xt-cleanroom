@@ -33,6 +33,7 @@ jobs:
             -o "$KB/MacOS/BTProbe"
           codesign -s - --force --deep "$OUT/BTProbe.kext"
           lipo -archs "$KB/MacOS/BTProbe"
+          nm -g "$KB/MacOS/BTProbe" | grep -E " _kmod_info$"
           shasum -a 256 "$KB/MacOS/BTProbe"
           ditto -c -k --keepParent "$OUT/BTProbe.kext" "$OUT/BTProbe.kext.zip"
       - name: Upload BTProbe artifact

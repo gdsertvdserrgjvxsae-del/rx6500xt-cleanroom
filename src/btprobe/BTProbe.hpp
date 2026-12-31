@@ -1,4 +1,4 @@
-// BTProbe.hpp - Passive boot-stage observer kext (clean-room, public IOKit KPI only).
+// BTProbe.hpp - Passive boot-stage observer kext v2 (clean-room, public IOKit KPI only).
 #pragma once
 
 #include <IOKit/IOService.h>
@@ -13,8 +13,10 @@ private:
     IOWorkLoop *wl;
     IOTimerEventSource *timer;
     uint32_t tickCount;
+    uint32_t notifMask;
 
     static void timerCallback(OSObject *owner, IOTimerEventSource *sender);
+    static bool notifyCallback(void *target, void *refCon, IOService *newService, IONotifier *notifier);
     void sample();
 
 public:
